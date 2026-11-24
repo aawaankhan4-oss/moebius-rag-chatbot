@@ -1,0 +1,14 @@
+pdfplumber
+pytesseract
+groq
+python-dotenv
+flask
+watchdog
+sentence-transformers
+flask-limiter
+python-docx
+python-pptx
+boto3
+beautifulsoup4
+youtube-transcript-api
+gunicorn

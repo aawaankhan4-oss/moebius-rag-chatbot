@@ -1,0 +1,17 @@
+.env
+venv/
+__pycache__/
+*.pyc
+db/
+pdfs/
+videos/
+documents/
+*.log
+*.txt.log
+app_run_log.txt
+server_err.log
+server_out.log
+fly_deploy*.log
+video_ingest.log
+web_refresh.log
+.DS_Store
