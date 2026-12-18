@@ -9,6 +9,7 @@ from pathlib import Path
 from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
 
+import db_sync
 from ingest import PDF_DIR, get_connection, ingest_pdf, init_db
 from ingest_docs import SUPPORTED_EXTENSIONS as DOC_EXTENSIONS
 from ingest_docs import DOCS_DIR, ingest_document
@@ -45,6 +46,7 @@ class NewFileHandler(FileSystemEventHandler):
             init_db(conn)
             ingest_pdf(conn, path)
             conn.close()
+            db_sync.snapshot_db_to_b2(force=True)
         except Exception as e:
             print(f"[watcher] Failed to ingest {path.name}: {e}")
 
@@ -57,6 +59,7 @@ class NewFileHandler(FileSystemEventHandler):
             init_db(conn)
             ingest_video(conn, path)
             conn.close()
+            db_sync.snapshot_db_to_b2(force=True)
         except Exception as e:
             print(f"[watcher] Failed to ingest {path.name}: {e}")
 
@@ -69,6 +72,7 @@ class NewFileHandler(FileSystemEventHandler):
             init_db(conn)
             ingest_document(conn, path)
             conn.close()
+            db_sync.snapshot_db_to_b2(force=True)
         except Exception as e:
             print(f"[watcher] Failed to ingest {path.name}: {e}")
 

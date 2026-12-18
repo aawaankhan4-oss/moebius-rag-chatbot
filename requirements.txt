@@ -4,7 +4,7 @@ groq
 python-dotenv
 flask
 watchdog
-sentence-transformers
+fastembed
 flask-limiter
 python-docx
 python-pptx

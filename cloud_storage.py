@@ -55,6 +55,21 @@ def upload_file(local_path, key):
     _get_client().upload_file(str(local_path), _BUCKET_NAME, key)
 
 
+def download_file(key, local_path):
+    """Download `key` to a local path. Raises botocore's ClientError (404,
+    specifically) if the object doesn't exist — callers on a fresh deploy
+    with no snapshot yet should catch that and start from an empty schema."""
+    _get_client().download_file(_BUCKET_NAME, key, str(local_path))
+
+
+def object_exists(key):
+    try:
+        _get_client().head_object(Bucket=_BUCKET_NAME, Key=key)
+        return True
+    except Exception:
+        return False
+
+
 def get_presigned_url(key, expires_in=600):
     """A temporary (default 10-minute) URL that grants access to one file
     without making the bucket itself public."""

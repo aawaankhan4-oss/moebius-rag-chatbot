@@ -22,6 +22,7 @@ from bs4 import BeautifulSoup, Comment
 from dotenv import load_dotenv
 
 import cloud_storage
+import db_sync
 from ingest import (
     chunk_page,
     delete_source,
@@ -286,6 +287,7 @@ def run_full_crawl():
         os.close(lock_fd)
         LOCK_PATH.unlink(missing_ok=True)
 
+    db_sync.snapshot_db_to_b2(force=True)
     summary = {"checked": len(pages), "removed": removed}
     print(f"Crawl complete: {summary}")
     return summary

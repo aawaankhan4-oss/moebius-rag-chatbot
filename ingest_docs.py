@@ -15,6 +15,7 @@ from pathlib import Path
 import docx
 from pptx import Presentation
 
+import db_sync
 from ingest import (
     already_ingested,
     chunk_page,
@@ -130,6 +131,7 @@ def main():
         ingest_document(conn, path)
 
     conn.close()
+    db_sync.snapshot_db_to_b2(force=True)
 
 
 if __name__ == "__main__":

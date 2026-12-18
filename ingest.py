@@ -11,6 +11,7 @@ import pdfplumber
 import pytesseract
 
 import cloud_storage
+import db_sync
 from embeddings import embed_text, serialize_embedding
 
 ROOT = Path(__file__).parent
@@ -267,6 +268,7 @@ def main():
         ingest_pdf(conn, pdf_path)
 
     conn.close()
+    db_sync.snapshot_db_to_b2(force=True)
 
 
 if __name__ == "__main__":

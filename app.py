@@ -12,6 +12,7 @@ from flask_limiter.util import get_remote_address
 from werkzeug.security import check_password_hash
 
 import cloud_storage
+import db_sync
 from ask import AnswerError, ask_with_sources
 from ingest import get_connection, init_db
 from ingest_video import VIDEO_DIR
@@ -118,8 +119,15 @@ def api_ask():
 # either way. Make sure the database schema exists even on a totally fresh
 # install (no PDFs/videos/documents ingested yet) — otherwise the first
 # question asked before anything is ingested crashes with "no such table".
+#
+# On a host with no persistent disk (e.g. Render's free tier), the database
+# file itself doesn't survive a restart — so it's restored from the last B2
+# snapshot *before* anything opens it. A no-op on a host with real persistent
+# storage (Fly.io) or when B2 isn't configured at all.
+db_sync.restore_db_from_b2()
 init_db(get_connection())
 start_watching()
+db_sync.start_periodic_snapshots()
 
 if __name__ == "__main__":
     # Local development only — in production, gunicorn serves `app` directly

@@ -26,6 +26,7 @@ import groq
 from dotenv import load_dotenv
 from groq import Groq
 
+import db_sync
 from ingest import already_ingested, get_connection, init_db, insert_chunk, insert_source, upload_and_cleanup
 
 load_dotenv()
@@ -205,6 +206,7 @@ def main():
         ingest_video(conn, video_path)
 
     conn.close()
+    db_sync.snapshot_db_to_b2(force=True)
 
 
 if __name__ == "__main__":

@@ -24,6 +24,7 @@ import requests
 from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api._errors import TranscriptsDisabled, NoTranscriptFound, VideoUnavailable
 
+import db_sync
 from ingest import already_ingested, get_connection, init_db, insert_chunk, insert_source
 from ingest_video import chunk_segments, extract_audio, transcribe as transcribe_file
 from ingest_web import HEADERS, REQUEST_TIMEOUT, SITEMAP_URL, list_page_urls
@@ -171,6 +172,7 @@ def run_full_video_crawl():
         ingest_youtube_video(conn, video_id, page_url)
 
     conn.close()
+    db_sync.snapshot_db_to_b2(force=True)
     summary = {"self_hosted": len(mp4_urls), "youtube": len(youtube_ids)}
     print(f"Done: {summary}")
     return summary
